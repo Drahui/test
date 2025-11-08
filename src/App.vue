@@ -1,9 +1,21 @@
+<script setup>
+import { Input, Textarea } from "ant-design-vue";
+import Select from "ant-design-vue/es/vc-select";
+import { createApp, ref } from "vue";
+const obj = ref({
+  nested: { count: 0 },
+  arr: ["foo", "bar"],
+});
+function mutateDeeply() {
+  obj.value.nested.count++;
+  obj.value.arr.push("foo");
+}
+import { reactive } from "vue";
+const state = reactive({ count: 0 });
+</script>
 <template>
-  <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
-  </nav>
-  <router-view />
+  <button @click="increment">count is:{{ count }}</button>
+  <button @click="state.count++">{{ state.count }}</button>
 </template>
 
 <style>
